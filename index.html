@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlueWave | 우리의 파도가 세상을 맑게 한다</title>
+  <style>
+    /* --- 기본 설정 --- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: "Pretendard", "Noto Sans KR", sans-serif;
+    }
+
+    body {
+      color: #033E6B;
+      background-color: #f9fcff;
+      overflow-x: hidden;
+    }
+
+    section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 60px 20px;
+      transition: all 0.5s ease;
+    }
+
+    h1, h2 {
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    p {
+      max-width: 700px;
+      line-height: 1.8;
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+    }
+
+    /* --- 네비게이션 --- */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      z-index: 1000;
+      border-bottom: 1px solid #d4e6f1;
+    }
+
+    nav .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #0077B6;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #033E6B;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #0096C7;
+    }
+
+    /* --- Hero Section --- */
+    #home {
+      background: linear-gradient(135deg, #48CAE4, #0077B6);
+      color: white;
+    }
+
+    #home h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    #home p {
+      font-size: 1.3rem;
+      max-width: 600px;
+    }
+
+    #home button {
+      margin-top: 20px;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 25px;
+      background: white;
+      color: #0077B6;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    #home button:hover {
+      background: #caf0f8;
+    }
+
+    /* --- 카드형 콘텐츠 --- */
+    .card-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      padding: 25px;
+      width: 280px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+
+    .card h3 {
+      color: #0077B6;
+      margin-bottom: 10px;
+    }
+
+    /* --- 뉴스/스토리 --- */
+    .blog {
+      text-align: left;
+      max-width: 800px;
+      background: white;
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .blog + .blog {
+      margin-top: 20px;
+    }
+
+    .blog h3 {
+      color: #0077B6;
+      margin-bottom: 8px;
+    }
+
+    /* --- 푸터 --- */
+    footer {
+      background: #023E8A;
+      color: white;
+      text-align: center;
+      padding: 25px 15px;
+      font-size: 0.95rem;
+    }
+
+    footer p {
+      margin-bottom: 8px;
+    }
+
+    /* 반응형 */
+    @media (max-width: 768px) {
+      nav ul {
+        display: none;
+      }
+      h1 {
+        font-size: 2.2rem;
+      }
+      p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 네비게이션 -->
+  <nav>
+    <div class="logo">🌊 BlueWave</div>
+    <ul>
+      <li><a href="#home">홈</a></li>
+      <li><a href="#about">소개</a></li>
+      <li><a href="#activity">핵심활동</a></li>
+      <li><a href="#campaign">캠페인참여</a></li>
+      <li><a href="#news">뉴스/스토리</a></li>
+      <li><a href="#contact">후원/문의</a></li>
+    </ul>
+  </nav>
+
+  <!-- 홈 섹션 -->
+  <section id="home">
+    <h1>우리의 파도가 세상을 맑게 한다</h1>
+    <p>고등학생들이 모여 바다와 하천을 지키는 ‘BlueWave’ —  
+    작은 손길이 큰 변화를 만들어냅니다.</p>
+    <button onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">더 알아보기</button>
+  </section>
+
+  <!-- 소개 -->
+  <section id="about">
+    <h2>🌊 블루웨이브 소개</h2>
+    <p>BlueWave는 지역의 해안과 하천을 깨끗하게 만들기 위해 만들어진 고등학생 비영리 재단입니다.  
+    해양 쓰레기 정화 활동과 데이터 수집, 환경 인식 확산 캠페인을 통해  
+    지속 가능한 바다를 꿈꾸고 있습니다.</p>
+  </section>
+
+  <!-- 핵심활동 -->
+  <section id="activity">
+    <h2>💪 우리의 핵심 활동</h2>
+    <div class="card-container">
+      <div class="card">
+        <h3>해안 정화</h3>
+        <p>매달 지역 해변을 찾아 플라스틱과 폐기물을 수거하고, 데이터로 기록합니다.</p>
+      </div>
+      <div class="card">
+        <h3>데이터 시각화</h3>
+        <p>수거된 쓰레기의 양과 종류를 분석해 온라인으로 공개합니다.</p>
+      </div>
+      <div class="card">
+        <h3>환경 인식 캠페인</h3>
+        <p>SNS를 통해 환경 보호의 중요성을 알리고 학교 간 연합 활동을 진행합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 캠페인 참여 -->
+  <section id="campaign">
+    <h2>🌍 캠페인 참여하기</h2>
+    <p>여러분의 참여가 새로운 파도를 만듭니다.<br>
+    함께 해양을 지키는 여정에 동참하세요.</p>
+    <button onclick="alert('참여 신청은 준비 중입니다!')">참여 신청하기</button>
+  </section>
+
+  <!-- 뉴스/스토리 -->
+  <section id="news">
+    <h2>📰 뉴스 & 스토리</h2>
+    <div class="blog">
+      <h3>[활동 후기] 첫 해변 정화 캠페인</h3>
+      <p>통영 해변에서 진행된 첫 정화 활동에서 학생 40명이 참여해 약 120kg의 쓰레기를 수거했습니다.</p>
+    </div>
+    <div class="blog">
+      <h3>[Blue Data] 10월 쓰레기 분석 결과</h3>
+      <p>플라스틱 병이 전체의 45%를 차지했습니다. 이는 재활용 인식의 필요성을 보여줍니다.</p>
+    </div>
+  </section>
+
+  <!-- 후원/문의 -->
+  <section id="contact">
+    <h2>💌 후원 및 문의</h2>
+    <p>블루웨이브의 활동을 응원하거나 협력하고 싶으신가요?<br>
+    이메일로 연락해주세요!</p>
+    <p><strong>📧 bluewave.project@gmail.com</strong></p>
+  </section>
+
+  <!-- 푸터 -->
+  <footer>
+    <p>© 2025 BlueWave. All Rights Reserved.</p>
+    <p>이 홈페이지의 지적 소유권은 <strong>충렬여고 1학년 1반</strong>에게 있습니다.</p>
+  </footer>
+
+  <script>
+    // 스크롤 시 네비게이션 배경 변화
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('nav');
+      if (window.scrollY > 50) {
+        nav.style.background = "rgba(255,255,255,0.95)";
+        nav.style.boxShadow = "0 2px 10px rgba(0,0,0,0.1)";
+      } else {
+        nav.style.background = "rgba(255,255,255,0.85)";
+        nav.style.boxShadow = "none";
+      }
+    });
+  </script>
+</body>
+</html>
